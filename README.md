@@ -5,7 +5,6 @@
 As this code heavily relies on unstable feature `portable_simd` and should give a quite good throughput:
 - ~2.1 cycles/byte using SAESx8 and ~2.5 cycles/byte using SAESx2 on a `Intel(R) Core(TM) Ultra 5 325`,
 - ~1.3 cycles/byte using SAESx8 and ~1.6 cycles/byte using SAESx2 on a `Intel(R) Core(TM) Ultra 7 265`,
--
 
 This implementation is done only with safe Rust (which does not means there are no bugs...). To actually
 compile the crate to an optimized version, please re-build the Rust std lib (`-Zbuild-std` flag) and use `-Ctarget-cpu=native`
