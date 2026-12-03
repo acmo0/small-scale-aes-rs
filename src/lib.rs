@@ -1,8 +1,8 @@
-//! This crates implements a small scale variant of the AES
+//! This crate implements a small scale variant of the AES
 //! (c.f [Small Scale Variants of the AES (FSE 2005)](https://link.springer.com/chapter/10.1007/11502760_10)).
 //! This implementation should match other C/C++ implementations found as an artifact of different papers
 //! (at least there exists one test case per implementation which checks consistency).
-//! This implementation heavily relies on unstable feature `portable_simd` and should give a quite good throughoutput:
+//! As this code heavily relies on unstable feature `portable_simd` and should give a quite good throughoutput:
 //! - ~2.1 cycles/byte using SAESx8 and ~2.5 cycles/byte using SAESx2 on an `Intel(R) Core(TM) Ultra 5 325`,
 //! - ~1.3 cycles/byte using SAESx8 and ~1.6 cycles/byte using SAESx2 on an `Intel(R) Core(TM) Ultra 7 265`,
 //! -
@@ -32,7 +32,7 @@
 //! (resp. `SAESx2`, `SAESx4` and `SAESx8` types),
 //! - `sequential` which enables processing blocks one by one (with the `SAES` type).
 //!
-//! Here is a minimal working exemple to encrypt blocks 8 by 8
+//! Here is a minimal working example to encrypt blocks 8 by 8
 //! (compile with `RUSTFLAGS='-Ctarget-cpu=native' cargo +nightly build --release -Zbuild-std`):
 //!
 //! ```
@@ -54,7 +54,7 @@
 //! assert_eq!(decrypted, pt);
 //! ```
 //!
-//! Here is a minimal working exemple to encrypt blocks one by one:
+//! Here is a minimal working example to encrypt blocks one by one:
 //!
 //! ```rust
 //! #![feature(const_array)]
