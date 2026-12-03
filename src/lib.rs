@@ -35,7 +35,7 @@
 //! Here is a minimal working example to encrypt blocks 8 by 8
 //! (compile with `RUSTFLAGS='-Ctarget-cpu=native' cargo +nightly build --release -Zbuild-std`):
 //!
-//! ```
+//! ```rust
 //! #![feature(const_array)]
 //! #![feature(const_trait_impl)]
 //! #![feature(portable_simd)]
