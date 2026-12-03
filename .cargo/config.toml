@@ -1,0 +1,5 @@
+[build]
+rustflags = ["-C", "target-cpu=native", "-Znext-solver=coherence"]
+
+[unstable]
+build-std = ["std", "core", "alloc", "proc_macro", "panic_abort"]

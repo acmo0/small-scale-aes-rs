@@ -1,0 +1,28 @@
+[package]
+name = "small-scale-aes-rs"
+version = "0.1.0"
+rust-version = "1.102.0"
+edition = "2024"
+
+[features]
+default = ["parallel", "sequential"]
+sequential = []
+parallel = []
+
+[dependencies]
+pastey = "0.2.3"
+rand = { version = "0.10.4", features = ["simd_support"] }
+
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+
+[dev-dependencies]
+criterion = "0.8.2"
+criterion-cycles-per-byte = "0.8.0"
+
+[[bench]]
+name = "bench_encryption"
+harness = false
