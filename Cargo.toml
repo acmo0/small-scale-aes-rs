@@ -17,7 +17,6 @@ rand = { version = "0.10.4", features = ["simd_support"] }
 [profile.release]
 codegen-units = 1
 lto = "fat"
-panic = "abort"
 
 [dev-dependencies]
 criterion = "0.8.2"
