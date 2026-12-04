@@ -83,7 +83,7 @@ impl Cipher<64> for SAESx8
 where
     SAESx8: ParallelState<64>,
 {
-    fn encrypt(&self, pt: Simd<u8, 64>) -> Simd<u8, 64> {
+    fn encrypt(&self, pt: &Simd<u8, 64>) -> Simd<u8, 64> {
         let pt = pt ^ self.get_key(0);
         let pt_hi = pt >> Simd::splat(4);
         let pt_lo = pt & Simd::splat(0x0f);
@@ -168,7 +168,7 @@ where
     }
 
     /// Decrypt a given (set of) block(s).
-    fn decrypt(&self, ct: Simd<u8, 64>) -> Simd<u8, 64> {
+    fn decrypt(&self, ct: &Simd<u8, 64>) -> Simd<u8, 64> {
         let pt = ct ^ self.get_key(6);
         let pt_hi = pt >> Simd::splat(4);
         let pt_lo = pt & Simd::splat(0x0f);
@@ -279,7 +279,7 @@ mod tests {
             }
             c.set_key(Simd::from_array(key), i);
         }
-        let enc = c.encrypt(state_x4);
+        let enc = c.encrypt(&state_x4);
         for (i, cti) in enc.as_array().chunks_exact(8).enumerate() {
             println!("Check {}-th encryption", i);
             assert_eq!(cti, [0x32, 0x81, 0x1d, 0x6e, 0xa9, 0xcc, 0x92, 0x1e]);
@@ -294,9 +294,9 @@ mod tests {
 
             let mut c: SAESx8 = SAESx8::default();
             c.init_random_keys();
-            let enc = c.encrypt(state_x8);
+            let enc = c.encrypt(&state_x8);
 
-            let dec = c.decrypt(enc);
+            let dec = c.decrypt(&enc);
             assert_eq!(dec.as_array(), &state);
         }
     }
@@ -312,11 +312,11 @@ mod tests {
         for key_idx in 0..7 {
             c2.set_key(c8.get_key(key_idx).extract::<0, 8>(), key_idx);
         }
-        let ct8 = c8.encrypt(statex8);
-        let ct2p1 = c2.encrypt(statex8.extract::<0, 16>());
-        let ct2p2 = c2.encrypt(statex8.extract::<16, 16>());
-        let ct2p3 = c2.encrypt(statex8.extract::<32, 16>());
-        let ct2p4 = c2.encrypt(statex8.extract::<48, 16>());
+        let ct8 = c8.encrypt(&statex8);
+        let ct2p1 = c2.encrypt(&statex8.extract::<0, 16>());
+        let ct2p2 = c2.encrypt(&statex8.extract::<16, 16>());
+        let ct2p3 = c2.encrypt(&statex8.extract::<32, 16>());
+        let ct2p4 = c2.encrypt(&statex8.extract::<48, 16>());
         assert_eq!(ct8.extract::<0, 16>(), ct2p1);
         assert_eq!(ct8.extract::<16, 16>(), ct2p2);
         assert_eq!(ct8.extract::<32, 16>(), ct2p3);

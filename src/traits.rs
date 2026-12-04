@@ -72,8 +72,8 @@ pub trait CipherState<const N: usize> {
 /// Provide encryption and decryption.
 pub trait Cipher<const N: usize> {
     /// Encrypt a given (set of) block(s).
-    fn encrypt(&self, pt: Simd<u8, N>) -> Simd<u8, N>;
+    fn encrypt(&self, pt: &Simd<u8, N>) -> Simd<u8, N>;
 
     /// Decrypt a given (set of) block(s).
-    fn decrypt(&self, ct: Simd<u8, N>) -> Simd<u8, N>;
+    fn decrypt(&self, ct: &Simd<u8, N>) -> Simd<u8, N>;
 }

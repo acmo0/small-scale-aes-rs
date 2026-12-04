@@ -185,7 +185,7 @@ impl SAES {
 }
 
 impl Cipher<8> for SAES {
-    fn encrypt(&self, pt: Simd<u8, 8>) -> Simd<u8, 8> {
+    fn encrypt(&self, pt: &Simd<u8, 8>) -> Simd<u8, 8> {
         let mut state = pt ^ self.keys[0];
 
         for idx in 1..(self.keys.len() - 1) {
@@ -194,7 +194,7 @@ impl Cipher<8> for SAES {
         self.round_last(state)
     }
 
-    fn decrypt(&self, ct: Simd<u8, 8>) -> Simd<u8, 8> {
+    fn decrypt(&self, ct: &Simd<u8, 8>) -> Simd<u8, 8> {
         let mut state = ct ^ self.keys[6];
 
         for idx in (1..(self.keys.len() - 1)).rev() {
@@ -222,7 +222,7 @@ mod tests {
             }
             c.set_key(Simd::from_array(key), i);
         }
-        let enc = c.encrypt(Simd::from(state));
+        let enc = c.encrypt(&Simd::from(state));
         assert_eq!(
             enc.as_array(),
             &[0x32, 0x81, 0x1d, 0x6e, 0xa9, 0xcc, 0x92, 0x1e]

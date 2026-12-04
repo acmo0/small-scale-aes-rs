@@ -45,7 +45,7 @@ impl Cipher<32> for SAESx4
 where
     SAESx4: ParallelState<32>,
 {
-    fn encrypt(&self, pt: Simd<u8, 32>) -> Simd<u8, 32> {
+    fn encrypt(&self, pt: &Simd<u8, 32>) -> Simd<u8, 32> {
         let pt = pt ^ self.get_key(0);
         let pt_hi = pt >> Simd::splat(4);
         let pt_lo = pt & Simd::splat(0x0f);
@@ -134,7 +134,7 @@ where
     }
 
     /// Decrypt a given (set of) block(s).
-    fn decrypt(&self, ct: Simd<u8, 32>) -> Simd<u8, 32> {
+    fn decrypt(&self, ct: &Simd<u8, 32>) -> Simd<u8, 32> {
         let pt = ct ^ self.get_key(6);
         let pt_hi = pt >> Simd::splat(4);
         let pt_lo = pt & Simd::splat(0x0f);
@@ -243,7 +243,7 @@ mod tests {
             }
             c.set_key(Simd::from_array(key), i);
         }
-        let enc = c.encrypt(state_x4);
+        let enc = c.encrypt(&state_x4);
         for (i, cti) in enc.as_array().chunks_exact(8).enumerate() {
             println!("Check {}-th encryption", i);
             assert_eq!(cti, [0x32, 0x81, 0x1d, 0x6e, 0xa9, 0xcc, 0x92, 0x1e]);
@@ -259,9 +259,9 @@ mod tests {
 
             let mut c: SAESx4 = SAESx4::default();
             c.init_random_keys();
-            let enc = c.encrypt(state_x4);
+            let enc = c.encrypt(&state_x4);
 
-            let dec = c.decrypt(enc);
+            let dec = c.decrypt(&enc);
             assert_eq!(dec.as_array(), &state);
         }
     }

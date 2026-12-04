@@ -29,12 +29,12 @@ fn criterion_benchmark(c: &mut Criterion<CyclesPerByte>) {
         let pt = [12, 12, 42, 87, 32, 5, 243, 55];
         cipher.init_random_keys();
         group.bench_function("saes-encrypt", |b| {
-            b.iter(|| cipher.encrypt(black_box(Simd::from_array(pt))))
+            b.iter(|| cipher.encrypt(black_box(&Simd::from_array(pt))))
         });
 
         cipher.init_random_keys();
         group.bench_function("saes-decrypt", |b| {
-            b.iter(|| cipher.decrypt(black_box(Simd::from_array(pt))));
+            b.iter(|| cipher.decrypt(black_box(&Simd::from_array(pt))));
         });
     }
     #[cfg(feature = "parallel")]
@@ -47,14 +47,14 @@ fn criterion_benchmark(c: &mut Criterion<CyclesPerByte>) {
         SysRng.try_fill_bytes(&mut pt).unwrap();
         let pt = Simd::from_array(pt);
         cipher64.init_random_keys();
-        let pt: Simd<u8, 64> = cipher64.encrypt(pt).into();
+        let pt: Simd<u8, 64> = cipher64.encrypt(&pt).into();
         group64.bench_function("saes-encrypt-8", |b| {
-            b.iter(|| cipher64.encrypt(black_box(pt)))
+            b.iter(|| cipher64.encrypt(black_box(&pt)))
         });
 
         cipher64.init_random_keys();
         group64.bench_function("saes-decrypt-8", |b| {
-            b.iter(|| cipher64.decrypt(black_box(pt)))
+            b.iter(|| cipher64.decrypt(black_box(&pt)))
         });
     }
     #[cfg(feature = "parallel")]
@@ -67,15 +67,15 @@ fn criterion_benchmark(c: &mut Criterion<CyclesPerByte>) {
         let pt = Simd::from_array(pt);
         cipher32.init_random_keys();
 
-        let pt: Simd<u8, 32> = cipher32.encrypt(pt).into();
+        let pt: Simd<u8, 32> = cipher32.encrypt(&pt).into();
 
         group32.bench_function("saes-encrypt-4", |b| {
-            b.iter(|| cipher32.encrypt(black_box(pt)))
+            b.iter(|| cipher32.encrypt(black_box(&pt)))
         });
 
         cipher32.init_random_keys();
         group32.bench_function("saes-decrypt-4", |b| {
-            b.iter(|| cipher32.decrypt(black_box(pt)))
+            b.iter(|| cipher32.decrypt(black_box(&pt)))
         });
     }
     #[cfg(feature = "parallel")]
@@ -88,15 +88,15 @@ fn criterion_benchmark(c: &mut Criterion<CyclesPerByte>) {
         let pt = Simd::from_array(pt);
         cipher16.init_random_keys();
 
-        let pt: Simd<u8, 16> = cipher16.encrypt(pt).into();
+        let pt: Simd<u8, 16> = cipher16.encrypt(&pt).into();
 
         group16.bench_function("saes-encrypt-2", |b| {
-            b.iter(|| cipher16.encrypt(black_box(pt)))
+            b.iter(|| cipher16.encrypt(black_box(&pt)))
         });
 
         cipher16.init_random_keys();
         group16.bench_function("saes-decrypt-2", |b| {
-            b.iter(|| cipher16.decrypt(black_box(pt)))
+            b.iter(|| cipher16.decrypt(black_box(&pt)))
         });
     }
 }
