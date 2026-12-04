@@ -1,14 +1,15 @@
- This crate implements a small scale variant of the AES
- (c.f [Small Scale Variants of the AES (FSE 2005)](https://link.springer.com/chapter/10.1007/11502760_10)).
- This implementation should match other C/C++ implementations found as an artifact of different papers
-(at least there exists one test case per implementation which checks consistency).
-As this code heavily relies on unstable feature `portable_simd` and should give a quite good throughput:
+A crate which implements a small scale variant of the AES
+(c.f [Small Scale Variants of the AES (FSE 2005)](https://link.springer.com/chapter/10.1007/11502760_10)).
+This implementation should match other C/C++ implementations of small scale AES that can be found as an artifact of different papers
+(at least there exists one test case per implementation which checks our implementation consistency).
+
+Parallel backend heavily relies on unstable feature `portable_simd` and should give a quite good throughput:
 - ~2.1 cycles/byte using SAESx8 and ~2.5 cycles/byte using SAESx2 on a `Intel(R) Core(TM) Ultra 5 325`,
 - ~1.3 cycles/byte using SAESx8 and ~1.6 cycles/byte using SAESx2 on a `Intel(R) Core(TM) Ultra 7 265`,
 
 This implementation is done only with safe Rust (which does not means there are no bugs...). To actually
-compile the crate to an optimized version, please re-build the Rust std lib (`-Zbuild-std` flag) and use `-Ctarget-cpu=native`
-in RUSTFLAGS.
+compile the crate to an optimized version, **please re-build the Rust std lib (`-Zbuild-std` flag with cargo) and use `-Ctarget-cpu=native`
+in RUSTFLAGS**. A short explanation of why you actually need to re-build the rust sdt lib is available [here](https://doc.rust-lang.org/std/simd/struct.Simd.html#method.swizzle_dyn).
 
 This crate requires rust nightly with multiple nightly features:
 - const_array
@@ -18,9 +19,9 @@ This crate requires rust nightly with multiple nightly features:
 - loop_hints
 
 As these features may be unstable, testing the crate before
-using it is strongly advised, PLEASE RUN `cargo +nightly test` on this crate
+using it is **strongly advised**, **PLEASE RUN `cargo +nightly test` on this crate**
 before actually using it. To select which implementation is the most efficient one,
-we also recommend to running benchmarks on your computer:
+we also strongly recommend running benchmarks on your computer:
 
 ```bash
 RUSTFLAGS="-C target-cpu=native" cargo +nightly bench -Zbuild-std
@@ -53,7 +54,7 @@ let decrypted = cipher.decrypt(encrypted);
 assert_eq!(decrypted, pt);
 ```
 
-Here is a minimal working example to encrypt blocks one by one:
+Here is a minimal working example to encrypt blocks one by one (keep in mind that the throughput should be smaller than any parallel backend):
 
 ```rust
 #![feature(const_array)]
